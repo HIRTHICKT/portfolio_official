@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hirthick T | 3D Modeler & UI/UX Designer</title>
+    <style>
+      /* CSS Variables for consistent theming */
+      :root {
+        --primary: #2c3e50;
+        --secondary: #3498db;
+        --accent: #e74c3c;
+        --light: #ecf0f1;
+        --dark: #2c3e50;
+        --gray: #95a5a6;
+        --transition: all 0.3s ease;
+      }
+
+      /* Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background-color: #fff;
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        display: inline-block;
+        position: relative;
+      }
+
+      .section-title h2::after {
+        content: "";
+        position: absolute;
+        width: 50px;
+        height: 3px;
+        background-color: var(--secondary);
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: var(--secondary);
+        color: white;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background-color: var(--primary);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Header & Navigation */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background-color: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+      }
+
+      header.scrolled {
+        background-color: rgba(255, 255, 255, 0.98);
+        padding: 10px 0;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .logo span {
+        color: var(--secondary);
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-links li {
+        margin-left: 30px;
+      }
+
+      .nav-links a {
+        font-weight: 500;
+        position: relative;
+        padding: 5px 0;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        background-color: var(--secondary);
+        bottom: 0;
+        left: 0;
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+      }
+
+      .hamburger div {
+        width: 25px;
+        height: 3px;
+        background-color: var(--primary);
+        margin: 5px;
+        transition: var(--transition);
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        max-width: 600px;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        color: var(--gray);
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--secondary);
+        color: var(--secondary);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--secondary);
+        color: white;
+      }
+
+      .hero-image {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50%;
+        max-width: 600px;
+        z-index: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* About Section */
+      .about {
+        background-color: var(--light);
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: start;
+        justify-items: stretch;
+      }
+
+      .about-text,
+      .about-image {
+        min-width: 0;
+      }
+
+      .about-text h3 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+      }
+
+      .about-text p {
+        margin-bottom: 20px;
+        color: var(--gray);
+      }
+
+      .about-image {
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+      }
+
+      .about-image img {
+        width: 60%;
+        height: auto;
+        display: block;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-info {
+        margin-top: 30px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .contact-item i {
+        margin-right: 15px;
+        color: var(--secondary);
+        font-size: 1.2rem;
+      }
+
+      /* Projects Section */
+      .projects-filter {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 8px 20px;
+        margin: 0 10px;
+        background-color: transparent;
+        border: 1px solid var(--gray);
+        border-radius: 30px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      .filter-btn.active,
+      .filter-btn:hover {
+        background-color: var(--secondary);
+        color: white;
+        border-color: var(--secondary);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .project-card {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+        background-color: white;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .project-img {
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .project-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .project-card:hover .project-img img {
+        transform: scale(1.1);
+      }
+
+      .project-info {
+        padding: 20px;
+      }
+
+      .project-info h3 {
+        margin-bottom: 10px;
+        color: var(--primary);
+      }
+
+      .project-info p {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+      }
+
+      .project-btn,
+      .certificate-btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background-color: var(--secondary);
+        color: white;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .project-btn:hover,
+      .certificate-btn:hover {
+        background-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .certificate-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      /* Certificates Section */
+      .certificates {
+        background-color: var(--light);
+      }
+
+      .certificates-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .certificate-card {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+      }
+
+      .certificate-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .certificate-img {
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .certificate-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .certificate-card:hover .certificate-img img {
+        transform: scale(1.1);
+      }
+
+      .certificate-info {
+        padding: 20px;
+      }
+
+      .certificate-info h3 {
+        margin-bottom: 10px;
+        color: var(--primary);
+      }
+
+      .certificate-info p {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        overflow: auto;
+      }
+
+      .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        margin: auto;
+        padding: 0;
+        border-radius: 10px;
+        max-width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .close-modal {
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--gray);
+        cursor: pointer;
+        transition: var(--transition);
+        background: none;
+        border: none;
+        line-height: 1;
+        padding: 0;
+        margin-left: auto;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .close-modal:hover {
+        color: var(--accent);
+        transform: rotate(90deg);
+      }
+
+      .modal-header {
+        position: sticky;
+        top: 0;
+        background-color: white;
+        padding: 30px 30px 20px 30px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .modal-header h3 {
+        color: var(--primary);
+        font-size: 1.8rem;
+        margin: 0;
+        flex: 1;
+      }
+
+      .modal-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 25px;
+        padding: 0 30px;
+      }
+
+      .modal-gallery.portrait-mode {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .modal-gallery img {
+        width: 100%;
+        height: auto;
+        max-height: 70vh;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+        cursor: pointer;
+        display: block;
+      }
+
+      .modal-gallery.portrait-mode img {
+        max-height: 75vh;
+        max-width: 470px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .modal-gallery img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 0 30px 30px 30px;
+      }
+
+      .modal-btn {
+        padding: 12px 30px;
+        background-color: var(--secondary);
+        color: white;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .modal-btn:hover {
+        background-color: var(--primary);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .modal-btn.download {
+        background-color: var(--accent);
+      }
+
+      .modal-btn.download:hover {
+        background-color: #c0392b;
+      }
+
+      @media (max-width: 992px) {
+        .modal-gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .modal-gallery.portrait-mode {
+          grid-template-columns: repeat(1, 1fr);
+        }
+
+        .modal-gallery.portrait-mode img {
+          max-height: 80vh;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .modal-content {
+          max-width: 95%;
+        }
+
+        .modal-header {
+          padding: 20px 20px 15px 20px;
+        }
+
+        .modal-header h3 {
+          font-size: 1.5rem;
+        }
+
+        .close-modal {
+          width: 25px;
+          height: 25px;
+          font-size: 1.5rem;
+        }
+
+        .modal-gallery {
+          grid-template-columns: 1fr;
+          padding: 0 20px;
+        }
+
+        .modal-actions {
+          padding: 0 20px 20px 20px;
+          flex-direction: column;
+        }
+
+        .modal-btn {
+          width: 100%;
+        }
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--primary);
+        color: white;
+        padding: 50px 0 20px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-column h3::after {
+        content: "";
+        position: absolute;
+        width: 30px;
+        height: 2px;
+        background-color: var(--secondary);
+        bottom: 0;
+        left: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--secondary);
+        padding-left: 5px;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* Responsive Styles */
+      @media (min-width: 993px) {
+        .about-content {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 50px;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .hero h1 {
+          font-size: 3rem;
+        }
+
+        .about-content {
+          grid-template-columns: 1fr;
+        }
+
+        .about-image {
+          order: -1;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .projects-filter {
+          gap: 10px;
+        }
+
+        .filter-btn {
+          margin: 5px;
+        }
+
+        .about-image {
+          order: -1;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .about-image img {
+          margin: 0 auto;
+        }
+
+        .about-text .btn {
+          display: block;
+          text-align: center;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .navbar {
+          padding: 15px 0;
+        }
+
+        .nav-links {
+          position: fixed;
+          top: 80px;
+          right: -100%;
+          width: 80%;
+          height: calc(100vh - 80px);
+          background-color: white;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          padding-top: 50px;
+          transition: var(--transition);
+          box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links.active {
+          right: 0;
+        }
+
+        .nav-links li {
+          margin: 15px 0;
+        }
+
+        .hamburger {
+          display: block;
+        }
+
+        .hamburger.active div:nth-child(1) {
+          transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active div:nth-child(2) {
+          opacity: 0;
+        }
+
+        .hamburger.active div:nth-child(3) {
+          transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .hero {
+          text-align: center;
+        }
+
+        .hero-content {
+          max-width: 100%;
+        }
+
+        .hero-btns {
+          justify-content: center;
+        }
+
+        .hero-image {
+          display: none;
+        }
+
+        .section-title h2 {
+          font-size: 2rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .projects-grid,
+        .certificates-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-btns {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .btn {
+          width: 100%;
+          max-width: 250px;
+          margin-bottom: 10px;
+          text-align: center;
+        }
+
+        .about-text .btn {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header id="header">
+      <div class="container">
+        <nav class="navbar">
+          <a href="#" class="logo">Port<span>folio</span></a>
+          <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <div class="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Hi, I'm Hirthick T</h1>
+          <p>
+            A passionate 3D Modeler & UI/UX Designer creating immersive digital
+            experiences with attention to detail and user-centered design
+            principles. Specializing in Blender workflows and intuitive
+            interface design.
+          </p>
+          <div class="hero-btns">
+            <a href="#projects" class="btn">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- This would be your image or illustration -->
+        <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+          <path
+            fill="#3498db"
+            d="M470.5,308.8c0,88.5-71.8,160.3-160.3,160.3c-88.5,0-160.3-71.8-160.3-160.3s71.8-160.3,160.3-160.3
+                    C398.7,148.5,470.5,220.3,470.5,308.8z"
+          />
+          <circle fill="#2c3e50" cx="310.2" cy="308.8" r="130.3" />
+          <path
+            fill="#ecf0f1"
+            d="M350.1,273.1c0,22-17.9,39.9-39.9,39.9s-39.9-17.9-39.9-39.9s17.9-39.9,39.9-39.9S350.1,251.1,350.1,273.1z"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>About Me</h2>
+        </div>
+        <div class="about-content">
+          <div class="about-text">
+            <h3>Designing Digital Experiences</h3>
+            <p>
+              I'm a passionate 3D modeler and UI/UX designer with expertise in
+              creating compelling visual narratives and intuitive user
+              interfaces. My work combines technical proficiency in Blender with
+              a keen eye for user-centered design, bridging the gap between
+              stunning aesthetics and functional usability.
+            </p>
+            <p>
+              Whether it's creating detailed 3D models or designing seamless
+              digital experiences, I approach every project with attention to
+              detail and a focus on delivering solutions that are both visually
+              engaging and highly functional.
+            </p>
+            <div class="contact-info">
+              <div class="contact-item">
+                <i>📧</i>
+                <span>hirthickt@gmail.com</span>
+              </div>
+              <div class="contact-item">
+                <i>📱</i>
+                <span>+91 9566841008</span>
+              </div>
+              <div class="contact-item">
+                <i>📍</i>
+                <span>Bodinayakanur, Theni, TamilNadu - 625513</span>
+              </div>
+            </div>
+            <a
+              href="https://drive.google.com/file/d/1s54oO9aI7yVNCR9xbFEQVFPDrwkt1tL0/view?usp=sharing"
+              class="btn"
+              style="margin-top: 20px"
+              >Download Resume</a
+            >
+          </div>
+          <div class="about-image">
+            <img src="assets/hirthick/hirthick.png" alt="Hirthick T" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-title">
+          <h2>My Projects</h2>
+        </div>
+        <div class="projects-filter">
+          <button class="filter-btn active" data-filter="all">
+            All Projects
+          </button>
+          <button class="filter-btn" data-filter="3d">3D Modeling</button>
+          <button class="filter-btn" data-filter="ui">UI/UX Design</button>
+        </div>
+        <div class="projects-grid">
+          <!-- 3D Modeling Projects -->
+          <div
+            class="project-card"
+            data-category="3d"
+            data-project="palace"
+            data-images='["assets/3d-modelling/Palace_overall_view_with_textures.png", "assets/3d-modelling/Palace_back_view.png", "assets/3d-modelling/Palace_door.png", "assets/3d-modelling/Palace_entrance_with_textures.png", "assets/3d-modelling/Palace_interior_view.png", "assets/3d-modelling/Palace_window_with_textures.png", "assets/3d-modelling/Palace_window.png", "assets/3d-modelling/Palace.png"]'
+            data-download="#"
+          >
+            <div class="project-img">
+              <img
+                src="assets/3d-modelling/Palace_overall_view_with_textures.png"
+                alt="Palace 3D Model"
+              />
+            </div>
+            <div class="project-info">
+              <h3>Palace Architecture</h3>
+              <p>
+                Detailed 3D architectural visualization of a majestic palace
+                with intricate textures, multiple viewpoints, and realistic
+                interior and exterior renders.
+              </p>
+              <button class="project-btn" onclick="openProjectModal(this)">
+                View Gallery
+              </button>
+            </div>
+          </div>
+          <div
+            class="project-card"
+            data-category="3d"
+            data-project="bat-coin"
+            data-images='["assets/3d-modelling/Bat_coin.png", "assets/3d-modelling/Bat_coin_side_view.png", "assets/3d-modelling/Bat_front_view.png", "assets/3d-modelling/Bat.png"]'
+            data-download="#"
+          >
+            <div class="project-img">
+              <img
+                src="assets/3d-modelling/Bat_coin.png"
+                alt="Bat Coin 3D Model"
+              />
+            </div>
+            <div class="project-info">
+              <h3>Bat Coin Design</h3>
+              <p>
+                Detailed 3D modeling of a bat-themed coin with multiple viewing
+                angles showcasing intricate details and high-quality textures.
+              </p>
+              <button class="project-btn" onclick="openProjectModal(this)">
+                View Gallery
+              </button>
+            </div>
+          </div>
+          <!-- UI/UX Projects -->
+          <div
+            class="project-card"
+            data-category="ui"
+            data-project="beauty-shop"
+            data-images='["assets/ui-ux/Beauty_shop_front_page.png", "assets/ui-ux/Beauty_shop_fragrance.png", "assets/ui-ux/Beauty_shop_makeup.png", "assets/ui-ux/Beauty_shop_products.png", "assets/ui-ux/Beauty_shop_skincare.png"]'
+            data-download="#"
+          >
+            <div class="project-img">
+              <img
+                src="assets/ui-ux/Beauty_shop_front_page.png"
+                alt="Beauty Shop UI Design"
+              />
+            </div>
+            <div class="project-info">
+              <h3>Beauty Shop E-commerce</h3>
+              <p>
+                Complete e-commerce UI design for a beauty shop featuring
+                product categories, shopping experience, and elegant interface
+                design.
+              </p>
+              <button class="project-btn" onclick="openProjectModal(this)">
+                View Gallery
+              </button>
+            </div>
+          </div>
+          <div
+            class="project-card"
+            data-category="ui"
+            data-project="youtube-clone"
+            data-images='["assets/ui-ux/Youtube_clone_design.png", "assets/ui-ux/Youtube_clone_entry_page_design.png", "assets/ui-ux/Youtube_clone_entry_page_2_design.png", "assets/ui-ux/Youtube_clone_videos_design.png"]'
+            data-download="#"
+          >
+            <div class="project-img">
+              <img
+                src="assets/ui-ux/Youtube_clone_design.png"
+                alt="YouTube Clone UI Design"
+              />
+            </div>
+            <div class="project-info">
+              <h3>YouTube Clone Design</h3>
+              <p>
+                Modern video streaming platform UI design with entry pages,
+                video browsing interface, and user-friendly navigation
+                experience.
+              </p>
+              <button class="project-btn" onclick="openProjectModal(this)">
+                View Gallery
+              </button>
+            </div>
+          </div>
+          <div
+            class="project-card"
+            data-category="3d"
+            data-project="street-lamp"
+            data-images='["assets/3d-modelling/Street_lamp.png", "assets/3d-modelling/Street_lamp_real_view.png", "assets/3d-modelling/Street_lamp_side_view.png"]'
+            data-download="#"
+          >
+            <div class="project-img">
+              <img
+                src="assets/3d-modelling/Street_lamp.png"
+                alt="Street Lamp 3D Model"
+              />
+            </div>
+            <div class="project-info">
+              <h3>Street Lamp Design</h3>
+              <p>
+                Realistic 3D street lamp model with detailed textures,
+                showcasing multiple viewing angles and realistic lighting
+                effects.
+              </p>
+              <button class="project-btn" onclick="openProjectModal(this)">
+                View Gallery
+              </button>
+            </div>
+          </div>
+          <div
+            class="project-card"
+            data-category="3d"
+            data-project="cave"
+            data-images='["assets/3d-modelling/Cave.png", "assets/3d-modelling/Cave_interior.png"]'
+            data-download="#"
+          >
+            <div class="project-img">
+              <img src="assets/3d-modelling/Cave.png" alt="Cave 3D Model" />
+            </div>
+            <div class="project-info">
+              <h3>Cave Environment</h3>
+              <p>
+                Atmospheric 3D cave environment with detailed interior modeling,
+                showcasing natural textures and immersive lighting design.
+              </p>
+              <button class="project-btn" onclick="openProjectModal(this)">
+                View Gallery
+              </button>
+            </div>
+          </div>
+          <div
+            class="project-card"
+            data-category="3d"
+            data-project="rock"
+            data-images='["assets/3d-modelling/Rock_front_view.png", "assets/3d-modelling/Rock_wire_frame.png"]'
+            data-download="#"
+          >
+            <div class="project-img">
+              <img
+                src="assets/3d-modelling/Rock_front_view.png"
+                alt="Rock 3D Model"
+              />
+            </div>
+            <div class="project-info">
+              <h3>Rock Formation</h3>
+              <p>
+                Realistic 3D rock model with detailed surface textures,
+                including wireframe view to showcase the modeling structure and
+                topology.
+              </p>
+              <button class="project-btn" onclick="openProjectModal(this)">
+                View Gallery
+              </button>
+            </div>
+          </div>
+          <div
+            class="project-card"
+            data-category="ui"
+            data-project="gaming-portfolio"
+            data-images='["assets/ui-ux/Gaming_theme_portfolio_design.png", "assets/ui-ux/Gaming_theme_portfolio_certificates_design.png", "assets/ui-ux/Gaming_theme_portfolio_download_resume.png"]'
+            data-download="#"
+          >
+            <div class="project-img">
+              <img
+                src="assets/ui-ux/Gaming_theme_portfolio_design.png"
+                alt="Gaming Theme Portfolio UI Design"
+              />
+            </div>
+            <div class="project-info">
+              <h3>Gaming Theme Portfolio</h3>
+              <p>
+                Creative gaming-themed portfolio design with dynamic UI
+                elements, certificate showcase, and resume download feature.
+              </p>
+              <button class="project-btn" onclick="openProjectModal(this)">
+                View Gallery
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section class="certificates" id="certificates">
+      <div class="container">
+        <div class="section-title">
+          <h2>My Certificates</h2>
+        </div>
+        <div class="certificates-grid">
+          <div class="certificate-card">
+            <div class="certificate-img">
+              <img
+                src="assets/certificates/ui_ux_intern_certificate.png"
+                alt="UI/UX Intern Certificate"
+              />
+            </div>
+            <div class="certificate-info">
+              <h3>UI/UX Intern Certificate</h3>
+              <p>
+                Completed internship program demonstrating expertise in user
+                interface design, user experience research, and design thinking
+                methodologies.
+              </p>
+              <a
+                href="https://drive.google.com/file/d/1bEo3oqPRXfq1KXmgGOhSVu1S1QlvVS8Q/view?usp=sharing"
+                class="certificate-btn"
+                data-download="https://drive.google.com/file/d/1bEo3oqPRXfq1KXmgGOhSVu1S1QlvVS8Q/view?usp=sharing"
+                onclick="downloadCertificate(this, event)"
+                >Download</a
+              >
+            </div>
+          </div>
+          <div class="certificate-card">
+            <div class="certificate-img">
+              <img
+                src="assets/certificates/3d_modeling_intern_at_exio_entertainments.jpg"
+                alt="3D Modeling Intern Certificate"
+              />
+            </div>
+            <div class="certificate-info">
+              <h3>3D Modeling Intern - Exio Entertainments</h3>
+              <p>
+                Successfully completed internship at Exio Entertainments,
+                specializing in 3D modeling, asset creation, and game
+                development workflows.
+              </p>
+              <a
+                href="https://drive.google.com/file/d/1ErBPMZ1JmeScQGr7W_gE_XnbHMHnND1T/view?usp=sharing"
+                class="certificate-btn"
+                data-download="https://drive.google.com/file/d/1ErBPMZ1JmeScQGr7W_gE_XnbHMHnND1T/view?usp=sharing"
+                onclick="downloadCertificate(this, event)"
+                >Download</a
+              >
+            </div>
+          </div>
+          <div class="certificate-card">
+            <div class="certificate-img">
+              <img
+                src="assets/certificates/creative_designing_with_figma_course_certificate.png"
+                alt="Creative Designing with Figma Course Certificate"
+              />
+            </div>
+            <div class="certificate-info">
+              <h3>Creative Designing with Figma</h3>
+              <p>
+                Completed comprehensive course on creative designing using
+                Figma, covering advanced design techniques, prototyping, and
+                collaborative design workflows.
+              </p>
+              <a
+                href="https://drive.google.com/file/d/1U4Pa2PRbXga1LukC-C8yObWpUTUs1Nsc/view?usp=sharing"
+                class="certificate-btn"
+                data-download="https://drive.google.com/file/d/1U4Pa2PRbXga1LukC-C8yObWpUTUs1Nsc/view?usp=sharing"
+                onclick="downloadCertificate(this, event)"
+                >Download</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>Portfolio</h3>
+            <p>
+              A showcase of my 3D modeling and UI/UX design projects,
+              demonstrating my skills and creative vision.
+            </p>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#certificates">Certificates</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Info</h3>
+            <ul class="footer-links">
+              <li>📧 hirthickt@gmail.com</li>
+              <li>📱 +91 9566841008</li>
+              <li>📍 Bodinayakanur, Theni, TamilNadu - 625513</li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2025 Hirthick T. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle">Project Gallery</h3>
+          <button class="close-modal" onclick="closeProjectModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-gallery" id="modalGallery">
+          <!-- Project images will be dynamically inserted here -->
+        </div>
+        <div class="modal-actions">
+          <a
+            href="#"
+            id="modalDownloadBtn"
+            class="modal-btn download"
+            target="_blank"
+            >Download Files (.blender)</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Navigation scroll effect
+      window.addEventListener("scroll", function () {
+        const header = document.getElementById("header");
+        if (window.scrollY > 50) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      });
+
+      // Mobile menu toggle
+      const hamburger = document.querySelector(".hamburger");
+      const navLinks = document.querySelector(".nav-links");
+
+      hamburger.addEventListener("click", function () {
+        hamburger.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", function () {
+          hamburger.classList.remove("active");
+          navLinks.classList.remove("active");
+        });
+      });
+
+      // Project filtering
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          // Remove active class from all buttons
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          // Add active class to clicked button
+          this.classList.add("active");
+
+          const filter = this.getAttribute("data-filter");
+
+          projectCards.forEach((card) => {
+            if (
+              filter === "all" ||
+              card.getAttribute("data-category") === filter
+            ) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Project Modal Functions
+      function openProjectModal(button) {
+        const projectCard = button.closest(".project-card");
+        const projectTitle = projectCard.querySelector("h3").textContent;
+        const projectName = projectCard.getAttribute("data-project");
+        const imagesData = projectCard.getAttribute("data-images");
+        const downloadLink = projectCard.getAttribute("data-download");
+
+        const modal = document.getElementById("projectModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalGallery = document.getElementById("modalGallery");
+        const modalDownloadBtn = document.getElementById("modalDownloadBtn");
+
+        // Set title
+        modalTitle.textContent = projectTitle;
+
+        // Apply portrait mode for beauty-shop and youtube-clone projects
+        if (projectName === "beauty-shop" || projectName === "youtube-clone") {
+          modalGallery.classList.add("portrait-mode");
+        } else {
+          modalGallery.classList.remove("portrait-mode");
+        }
+
+        // Parse and display images
+        try {
+          const images = JSON.parse(imagesData);
+          modalGallery.innerHTML = "";
+
+          if (images && images.length > 0) {
+            images.forEach((imgSrc) => {
+              const img = document.createElement("img");
+              img.src = imgSrc;
+              img.alt = projectTitle;
+              img.onclick = function () {
+                window.open(imgSrc, "_blank");
+              };
+              modalGallery.appendChild(img);
+            });
+          } else {
+            modalGallery.innerHTML =
+              '<p style="text-align: center; color: var(--gray); padding: 20px;">Images will be displayed here. Please add image URLs to the data-images attribute.</p>';
+          }
+        } catch (e) {
+          modalGallery.innerHTML =
+            '<p style="text-align: center; color: var(--gray); padding: 20px;">Images will be displayed here. Please add image URLs to the data-images attribute.</p>';
+        }
+
+        // Set download link
+        if (downloadLink && downloadLink !== "#") {
+          modalDownloadBtn.href = downloadLink;
+          modalDownloadBtn.style.display = "inline-block";
+        } else {
+          modalDownloadBtn.style.display = "none";
+        }
+
+        // Show modal
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeProjectModal() {
+        const modal = document.getElementById("projectModal");
+        modal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+
+      // Close modal when clicking outside
+      document
+        .getElementById("projectModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) {
+            closeProjectModal();
+          }
+        });
+
+      // Close modal with ESC key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeProjectModal();
+        }
+      });
+
+      // Certificate Download Function
+      function downloadCertificate(button, event) {
+        if (event) {
+          event.preventDefault();
+        }
+        const downloadLink = button.getAttribute("data-download");
+        if (downloadLink && downloadLink !== "#") {
+          window.open(downloadLink, "_blank");
+        } else {
+          alert(
+            "Download link will be available soon. Please add the Drive link to the data-download attribute."
+          );
+        }
+      }
+    </script>
+  </body>
+</html>
