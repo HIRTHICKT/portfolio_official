@@ -251,7 +251,13 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             )
             self.send_header("Content-Security-Policy", csp)
 
-    def _send_json(self, status: int, payload: dict, extra_headers: dict[str, str] | None = None) -> None:
+    def _send_json(
+        self,
+        status: int,
+        payload: dict,
+        extra_headers: dict[str, str] | None = None,
+        send_body: bool = True,
+    ) -> None:
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -261,7 +267,8 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             for k, v in extra_headers.items():
                 self.send_header(k, v)
         self.end_headers()
-        self.wfile.write(body)
+        if send_body:
+            self.wfile.write(body)
 
     def _client_ip(self) -> str:
         forwarded = self.headers.get("X-Forwarded-For", "").split(",")[0].strip()
@@ -293,7 +300,13 @@ class PortfolioHandler(BaseHTTPRequestHandler):
         # Reject missing Origin & Referer on POST to block automated non-browser CSRF
         return False
 
+    def do_HEAD(self) -> None:  # noqa: N802
+        self._handle_get_or_head(send_body=False)
+
     def do_GET(self) -> None:  # noqa: N802
+        self._handle_get_or_head(send_body=True)
+
+    def _handle_get_or_head(self, send_body: bool) -> None:
         parsed = urlparse(self.path)
         req_path = unquote(parsed.path)
 
@@ -304,11 +317,11 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             return
 
         if req_path == "/api/health":
-            self._send_json(HTTPStatus.OK, {"ok": True})
+            self._send_json(HTTPStatus.OK, {"ok": True}, send_body=send_body)
             return
 
         if req_path == "/api/csrf":
-            self._send_json(HTTPStatus.OK, {"token": issue_csrf_token()})
+            self._send_json(HTTPStatus.OK, {"token": issue_csrf_token()}, send_body=send_body)
             return
 
         if req_path in ("/", "/index.html"):
@@ -323,7 +336,8 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(data)))
             self._send_security_headers(csp_nonce=nonce)
             self.end_headers()
-            self.wfile.write(data)
+            if send_body:
+                self.wfile.write(data)
             return
 
         if req_path.startswith("/assets/"):
@@ -346,7 +360,8 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control", "public, max-age=3600")
             self._send_security_headers()
             self.end_headers()
-            self.wfile.write(data)
+            if send_body:
+                self.wfile.write(data)
             return
 
         # Explicitly block access to backend/, .env, .git, *.json, *.py, etc.
@@ -447,8 +462,11 @@ class PortfolioHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     """Start the threaded HTTP portfolio server."""
-    default_host = "0.0.0.0" if _CLOUD_PORT_ONLY else "127.0.0.1"
+    is_render = bool(os.environ.get("RENDER") or os.environ.get("RENDER_SERVICE_ID"))
+    default_host = "0.0.0.0" if (is_render or _CLOUD_PORT_ONLY) else "127.0.0.1"
     host = (os.environ.get("HOST") or default_host).strip()
+    if is_render and host in ("", "127.0.0.1", "localhost"):
+        host = "0.0.0.0"
     port = int(os.environ.get("PORT", "8000").strip() or "8000")
     smtp_ready = bool(
         os.environ.get("RECIPIENT_EMAIL", "").strip()
