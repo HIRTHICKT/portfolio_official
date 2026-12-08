@@ -1,0 +1,13 @@
+# Secrets & local configuration
+.env
+backend/.env
+
+# Stored visitor messages
+backend/data/messages.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
